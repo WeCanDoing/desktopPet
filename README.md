@@ -16,6 +16,24 @@
 - 全量 JSONC 配置（带 `//` 注释，可直接文本编辑）、完整运行日志
 - 定时扫描提醒（只提醒不删除）、宠物拖拽漫游、气泡面板显隐
 
+## 运行截图
+
+**桌面卡牌**：熔岩背景圆角卡片 + 顶部信息面板（昵称 / 种族 + Lv 徽章 / 绿色经验条 / 图标统计行），中部哥布林立绘无遮挡。
+
+![桌面宠物卡牌](docs/screenshots/pet-card.png)
+
+**回收站扫描**：地狱主题扫描窗，筛选 / 勾选表格 / 状态栏；投喂前必须二次确认。
+
+![回收站扫描窗口](docs/screenshots/scan-window.png)
+
+**设置面板**：昵称、经验曲线、安全开关、背景预设下拉、种族路线预览，全部对应 config.json。
+
+![设置窗口](docs/screenshots/settings-window.png)
+
+**进化路线图**：五阶段种族立绘进化链与当前进度。
+
+![进化路线图](docs/screenshots/roadmap.png)
+
 ## 环境要求
 
 | 项目 | 要求 | 说明 |
@@ -70,6 +88,22 @@ cd demo
 
 - `target/desktop-pet/`：jlink 自定义运行时镜像，双击或命令行执行 `target\desktop-pet\bin\pet.bat`（macOS/Linux 为 `bin/pet`）即可运行，目标机器**无需安装 JDK**；
 - `target/desktop-pet.zip`：镜像压缩包，可直接分发。
+
+### Windows exe（jpackage，JDK 21 自带）
+
+在 `javafx:jlink` 生成镜像后执行（`jpackage` 位于 JDK21 的 bin 目录）：
+
+```powershell
+jpackage --type app-image --name DesktopPet --dest target\exe `
+  --runtime-image target\desktop-pet `
+  --module org.example.demo/org.example.demo.DesktopPetApp `
+  --icon pet.ico --vendor WeCanDoing --app-version 1.0.0 `
+  --java-options "-Dfile.encoding=UTF-8"
+```
+
+- 产物 `target\exe\DesktopPet\DesktopPet.exe`：双击即运行的**便携版 exe**（图标为宠物立绘）；exe 依赖同目录 `app/` 与 `runtime/`，**整目录压缩为 zip 分发**（约 52MB），解压后双击 exe 即可，目标机器免装 JDK；
+- 图标需 `.ico` 格式：256×256 PNG 可按 ICO 头（22 字节）+ PNG 数据封装为 PNG 压缩 ICO；
+- 若需要**单文件安装程序 exe**（双击安装到 Program Files）：改用 `--type exe`，并需预先安装 WiX Toolset 3.x（Windows  installer 打包依赖）。
 
 ## 目录结构
 
