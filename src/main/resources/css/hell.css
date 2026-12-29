@@ -1,0 +1,248 @@
+/*
+ * 地狱主题（Hell Theme）
+ * 配色：炭黑底 #120806 / 余烬橙 #ff6b35 / 熔岩红 #8b2500 / 骨白字 #d4c5a9
+ * 应用于所有功能窗口与对话框；宠物本体保持透明悬浮，不套背景。
+ */
+
+.root {
+    -fx-base: #1a0d0a;
+    -fx-background: #120806;
+    -fx-control-inner-background: #1e100c;
+    -fx-accent: #ff6b35;
+    -fx-focus-color: #e25822;
+    -fx-faint-focus-color: transparent;
+    -fx-font-family: "Microsoft YaHei";
+    -fx-font-size: 13px;
+}
+
+.label {
+    -fx-text-fill: #d4c5a9;
+}
+
+/* 标题与统计文字 */
+.hell-title {
+    -fx-text-fill: #ff9d6b;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+.hell-stats {
+    -fx-text-fill: #b09a80;
+    -fx-font-size: 12px;
+}
+.hell-hint {
+    -fx-text-fill: #8a6a52;
+    -fx-font-size: 12px;
+}
+
+/* 按钮：暗炭底 + 余烬描边，悬停发光 */
+.button {
+    -fx-background-color: linear-gradient(#3a1f16, #241109);
+    -fx-text-fill: #e8d5b5;
+    -fx-border-color: #7a3b22;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: linear-gradient(#5a2d1a, #3a1a0d);
+    -fx-border-color: #ff6b35;
+    -fx-effect: dropshadow(gaussian, rgba(255, 107, 53, 0.55), 8, 0.3, 0, 0);
+}
+.button:pressed {
+    -fx-background-color: #241109;
+}
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* 主行动按钮（投喂）：熔岩渐变 */
+.feed-button {
+    -fx-background-color: linear-gradient(#c2410c, #8b2500);
+    -fx-text-fill: #ffe8d5;
+    -fx-font-weight: bold;
+    -fx-border-color: #ff6b35;
+}
+.feed-button:hover {
+    -fx-background-color: linear-gradient(#e25822, #a63000);
+}
+
+/* 危险按钮（一键清空）：血底 */
+.danger-button {
+    -fx-background-color: linear-gradient(#7f1d1d, #450a0a);
+    -fx-text-fill: #fecaca;
+    -fx-border-color: #b91c1c;
+}
+.danger-button:hover {
+    -fx-background-color: linear-gradient(#991b1b, #7f1d1d);
+    -fx-border-color: #ef4444;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.5), 8, 0.3, 0, 0);
+}
+
+/* 表格：半透明暗底，让背景熔岩透出来 */
+.table-view {
+    -fx-background-color: rgba(18, 8, 6, 0.40);
+    -fx-border-color: #5a2d1a;
+    -fx-table-cell-border-color: transparent;
+}
+.table-view .column-header-background {
+    -fx-background-color: rgba(42, 20, 16, 0.95);
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #5a2d1a transparent;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #ff9d6b;
+    -fx-font-weight: bold;
+}
+.table-row-cell {
+    -fx-background-color: rgba(26, 13, 10, 0.55);
+    -fx-border-color: transparent transparent rgba(90, 45, 26, 0.35) transparent;
+}
+.table-row-cell:odd {
+    -fx-background-color: rgba(36, 18, 13, 0.58);
+}
+.table-row-cell:selected {
+    -fx-background-color: #5a2415;
+}
+.table-cell {
+    -fx-text-fill: #d4c5a9;
+    -fx-border-color: transparent;
+}
+.table-view .placeholder .label {
+    -fx-text-fill: #8a6a52;
+}
+
+/* 输入控件 */
+.text-field, .text-area, .spinner .text-field {
+    -fx-background-color: #1e100c;
+    -fx-text-fill: #e8d5b5;
+    -fx-border-color: #5a2d1a;
+    -fx-prompt-text-fill: #7a5a42;
+}
+.text-area .content {
+    -fx-background-color: #1e100c;
+}
+.text-field:focused, .text-area:focused, .spinner:focused .text-field {
+    -fx-border-color: #ff6b35;
+}
+.spinner .increment-arrow-button, .spinner .decrement-arrow-button {
+    -fx-background-color: #3a1f16;
+    -fx-border-color: #5a2d1a;
+}
+.spinner .increment-arrow, .spinner .decrement-arrow {
+    -fx-background-color: #ff9d6b;
+}
+
+.combo-box {
+    -fx-background-color: #1e100c;
+    -fx-border-color: #5a2d1a;
+}
+.combo-box .list-cell {
+    -fx-text-fill: #e8d5b5;
+    -fx-background-color: #1e100c;
+}
+.combo-box .arrow {
+    -fx-background-color: #ff9d6b;
+}
+.combo-box-popup .list-view {
+    -fx-background-color: #1e100c;
+    -fx-border-color: #7a3b22;
+}
+.combo-box-popup .list-view .list-cell:filled:hover,
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: #5a2415;
+    -fx-text-fill: #ffe8d5;
+}
+
+.check-box {
+    -fx-text-fill: #d4c5a9;
+}
+.check-box .box {
+    -fx-background-color: #1e100c;
+    -fx-border-color: #7a3b22;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+}
+.check-box:selected .mark {
+    -fx-background-color: #ff6b35;
+}
+
+/* 进度条：熔岩渐变 */
+.progress-bar .track {
+    -fx-background-color: #241109;
+    -fx-border-color: #5a2d1a;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+.progress-bar .bar {
+    -fx-background-color: linear-gradient(to right, #8b2500, #ff6b35);
+    -fx-background-insets: 1;
+    -fx-background-radius: 3;
+}
+
+/* 滚动区域透明，露出背景 */
+.scroll-pane, .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+.scroll-bar .thumb {
+    -fx-background-color: #5a2d1a;
+    -fx-background-radius: 4;
+}
+.scroll-bar .thumb:hover {
+    -fx-background-color: #7a3b22;
+}
+.scroll-bar .track {
+    -fx-background-color: rgba(26, 13, 10, 0.6);
+}
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+}
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow {
+    -fx-background-color: #7a5a42;
+}
+
+/* 右键菜单 / 分隔线 / 提示 */
+.context-menu {
+    -fx-background-color: #1e100c;
+    -fx-border-color: #7a3b22;
+}
+.menu-item {
+    -fx-background-color: transparent;
+}
+.menu-item .label {
+    -fx-text-fill: #e8d5b5;
+}
+.menu-item:focused {
+    -fx-background-color: #5a2415;
+}
+.menu-item:focused .label {
+    -fx-text-fill: #ffe8d5;
+}
+.separator .line {
+    -fx-border-color: #5a2d1a transparent transparent transparent;
+}
+.tooltip {
+    -fx-background-color: #2a1410;
+    -fx-text-fill: #e8d5b5;
+    -fx-border-color: #7a3b22;
+}
+
+/* 对话框 */
+.dialog-pane {
+    -fx-background-color: #1a0d0a;
+    -fx-border-color: #7a3b22;
+}
+.dialog-pane .header-panel {
+    -fx-background-color: #2a1410;
+}
+.dialog-pane .header-panel .label {
+    -fx-text-fill: #ff9d6b;
+    -fx-font-size: 14px;
+}
+.dialog-pane .content.label {
+    -fx-text-fill: #d4c5a9;
+}
+.dialog-pane:header *.graphic-container {
+    -fx-background-color: transparent;
+}

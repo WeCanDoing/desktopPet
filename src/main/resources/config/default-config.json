@@ -1,0 +1,110 @@
+// ==========================================================
+// 桌面宠物 默认配置示例（JSONC 格式，支持 // 注释）
+// 本文件为仓库内参考样例；程序首次启动会在 ~/.desktop-pet/config.json
+// 生成同结构的带注释配置，之后以用户目录下的文件为准。
+// 直接编辑后重启程序生效；设置面板保存也会回写用户配置（保留注释）
+// ==========================================================
+{
+  // 宠物昵称：卡牌信息面板第一行大字
+  "nickname": "胖胖",
+
+  // 升级曲线：升到下一级所需经验 = base × level^growth
+  "curve": {
+    "base": 100,          // 曲线基数（>=10，越小升级越快）
+    "growth": 1.4,        // 曲线指数（1.0~3.0，越大后期越慢）
+    "baseExpPerFile": 5   // 每清理一件文件的基础经验
+  },
+
+  // 安全开关（删除回收站文件永远需要二次确认，不可关闭该底线）
+  "safety": {
+    "safeMode": true,          // true=安全模式：只扫描不删除，投喂按钮禁用
+    "autoRemind": false,       // 定时扫描提醒（只提醒，绝不自动删除）
+    "autoRemindMinutes": 30,   // 提醒间隔（分钟，>=1）
+    "quickCleanEnabled": true  // 一键清空回收入口（仍走二次确认弹窗）
+  },
+
+  // 界面开关
+  "ui": {
+    "bubbleVisible": true // 卡牌顶部信息面板是否显示
+  },
+
+  // 背景预设：pet=宠物悬浮窗背景，window=扫描/设置等功能窗口背景
+  // 预设 kind：none=透明悬浮 / image=classpath 图片 / gradient=JavaFX CSS 渐变
+  "background": {
+    "pet": "hell_cave",
+    "window": "hell_cave",
+    // 预设表：可增删改；id 唯一，label 为设置面板下拉显示名
+    "presets": [
+      {
+        "id": "none",
+        "label": "透明悬浮",
+        "kind": "none",
+        "value": ""
+      },
+      {
+        "id": "hell_cave",
+        "label": "地狱熔岩",
+        "kind": "image",
+        "value": "/images/ui/hell_bg.png"
+      },
+      {
+        "id": "abyss",
+        "label": "深渊炭黑",
+        "kind": "gradient",
+        "value": "linear-gradient(to bottom, #0b0605, #1a0d0a, #241109)"
+      },
+      {
+        "id": "ember",
+        "label": "余烬暗红",
+        "kind": "gradient",
+        "value": "linear-gradient(to bottom, #1a0505, #3a0d0d, #5a1a0a)"
+      }
+    ]
+  },
+
+  // 进化种族表（按 minLevel 升序）：
+  // raceName=种族名 / minLevel=解锁等级 / portrait=立绘文件名(resources/images/pet/)
+  // scale=体型缩放 / color=立绘缺失时回退 Shape 身体颜色
+  "races": [
+    {
+      "id": "residue_egg",
+      "raceName": "残渣卵",
+      "minLevel": 1,
+      "portrait": "stage_01_residue_egg.png",
+      "scale": 0.75,
+      "color": "#8ED081"
+    },
+    {
+      "id": "gray_fang",
+      "raceName": "灰牙",
+      "minLevel": 5,
+      "portrait": "stage_02_gray_fang.png",
+      "scale": 0.9,
+      "color": "#5FB878"
+    },
+    {
+      "id": "data_devourer",
+      "raceName": "噬数兽",
+      "minLevel": 10,
+      "portrait": "stage_04_data_devourer.png",
+      "scale": 1.0,
+      "color": "#4FC3F7"
+    },
+    {
+      "id": "chapter_breaker",
+      "raceName": "断章使",
+      "minLevel": 15,
+      "portrait": "stage_05_chapter_breaker.png",
+      "scale": 1.12,
+      "color": "#9575CD"
+    },
+    {
+      "id": "void_lord",
+      "raceName": "虚空回收站之主",
+      "minLevel": 20,
+      "portrait": "stage_06_void_recycle_lord.png",
+      "scale": 1.25,
+      "color": "#FFD54F"
+    }
+  ]
+}
